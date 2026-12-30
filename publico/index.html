@@ -4,14 +4,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#F27C9B">
 <title>Tarefas</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f4f5;color:#191617;font:16px/1.5 Archivo,system-ui,sans-serif;padding:24px}
-main{width:100%;max-width:360px;text-align:center}img{width:88px;border-radius:22px}h1{font-size:26px;margin:16px 0 4px}p{margin:8px 0;color:#676265}
-button{width:100%;min-height:52px;border:0;border-radius:14px;background:#F27C9B;color:#191617;font:600 17px/1 inherit;font-family:inherit;margin-top:16px;cursor:pointer}button.sec{background:none;color:#9c2145;font-size:15px}
-button:disabled{opacity:.6}button:focus-visible,input:focus-visible{outline:3px solid #e5708c;outline-offset:2px}
-label{display:block;text-align:left;margin-top:12px;color:#676265}input{width:100%;min-height:48px;border:1px solid #aaa5a8;border-radius:12px;padding:0 14px;font:inherit;margin-top:4px;background:#fff}#cod{text-transform:uppercase}#msg{color:#9c2145;min-height:24px}
+:root{color-scheme:light;--bg:#fff;--ink:#191617;--mut:#676265;--campo:#f4f4f5;--line:#aaa5a8;--halo:#fde8ed;--deep:#9c2145}
+html[data-modo=escuro]{color-scheme:dark;--bg:#131112;--ink:#f3f0f2;--mut:#b0a9ad;--campo:#211e20;--line:#7d7579;--halo:#3b222a;--deep:#ffa6ba}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{min-height:100dvh;max-width:400px;margin:auto;padding:max(32px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.marca{margin:auto 0;padding:24px 0}.marca img{display:block;width:104px;height:104px;margin:0 auto 22px}
+h1{margin:0;font-size:46px;line-height:1;font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+#ent{padding-bottom:8vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:disabled{cursor:default}
+#bent{display:grid;place-items:center;width:104px;height:104px;margin:14px auto;border-radius:50%;background:#F27C9B;color:#191617;box-shadow:0 0 0 14px var(--halo);transition:transform .15s}
+#bent:active{transform:scale(.95)}#bent svg{width:54px;height:54px}
+#bent:disabled{animation:pulsa 1.4s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 22px var(--halo)}}
+@media(prefers-reduced-motion:reduce){#bent,#bent:disabled{animation:none;transition:none}}
+.sec{min-height:48px;padding:0 16px;margin-top:22px;color:var(--mut);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#msg{min-height:48px;margin:0 0 14px;color:var(--deep);display:grid;place-items:center}
+#cad{width:100%}label{display:block;text-align:left;margin-bottom:14px;font-weight:600;font-size:14px}
+input{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--campo);color:var(--ink);font:400 17px Archivo,system-ui,sans-serif}#cod{text-transform:uppercase;letter-spacing:.04em}
+.pri{width:100%;min-height:54px;margin-top:6px;border-radius:14px;background:#F27C9B;color:#191617;font-weight:700;font-size:17px}.pri:disabled{opacity:.6}#cad .sec{margin-top:6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 </style></head><body><main>
-<img src="icone-192.png" alt=""><h1>Tarefas</h1><p id="msg" role="status"></p>
-<div id="ent"><button id="bent">Entrar com a digital</button><button class="sec" id="bcad">Cadastrar este aparelho</button></div>
-<form id="cad" hidden><label>Código de cadastro<input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label>Nome deste aparelho<input id="nome" maxlength="40"></label><button>Cadastrar com a digital</button><button type="button" class="sec" id="bvol">Voltar</button></form>
+<div class="marca"><img src="icone-512.png" alt=""><h1>Tarefas</h1></div>
+<p id="msg" role="status"></p>
+<div id="ent"><button id="bent" aria-label="Entrar com a digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></button><button class="sec" id="bcad">Primeiro acesso</button></div>
+<form id="cad" hidden><label>Código<input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label>Nome do aparelho<input id="nome" maxlength="40"></label><button class="pri">Cadastrar com a digital</button><button type="button" class="sec" id="bvol">Voltar</button></form>
 </main><script src="webauthn.js"></script><script src="entrar.js"></script></body></html>
